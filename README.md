@@ -1,67 +1,35 @@
-# Multi Channel Random Data Charts
+# Multi-channel data charts
 
-## Tools
-- React
-- Typescript
-- Vite
-- framer-motion
-- react-icons
-- Tailwind.css
+A React and TypeScript demo for generating, saving and replaying several streams of random values. Each value maps to a consistent bar color, so loading a saved dataset recreates the same color pattern.
 
-----
+![Chart with simulated channels](images/Chart.png)
 
-## Usage
+## Try it locally
 
-### Control buttons
+~~~sh
+npm install
+npm run dev
+~~~
 
-You can declare the channel count and control the iteration.
-When you click start, timer will start and  the stop button will be available to click.
-![Control Buttons](images/ControlButtons.png)
+Open the Vite URL, choose a channel count and start the timer. Stop it after a few updates, then save the data as JSON. Load that file again using the file picker or drag it onto the load control.
 
+![Channel and timer controls](images/ControlButtons.png)
 
-### Chart
-You can see the random data on the charts. You can click the save button and set name of the file and a json file will be downloaded. When you click to load button and select your file or drag & drop to over the button.
-![Chart Component](images/Chart.png)
+## Code map
 
----
+- [App.tsx](src/App.tsx) owns the timer, channel count and data arrays. Changing the channel count adjusts the arrays.
+- [Chart.tsx](src/components/Chart/Chart.tsx) renders a series. [ItemChart.tsx](src/components/Chart/ItemChart.tsx) maps each value to a bar and color.
+- [DataControls.tsx](src/components/Chart/DataControls.tsx) handles JSON export and import.
 
-### Project Structure
+<details>
+<summary>Original implementation screenshots</summary>
 
-Folder structure in `src` folder :
-![Folder Structure](images/FolderStructure.png)
-#### App.tsx
-##### App component contains 4 state. 
-`generatorInverval` : interval for generating new random number
-`count` : count of channel(s)
-`data`: 2 dimensional array for storing data
-`timer` : timer for generating new random number
-![App.tsx States](images/AppStates.png)
-######  useEffect 
-this use effect is using for that when we change the count value then it will add or remove the channel
-![App.tsx useEffect](images/useEffect.png)
-##### Start,Stop and Reset Functions
-This functions using for control buttons. 
-![[Pasted image 20231130124350.png]]
+![Source tree](images/FolderStructure.png)
+![App state](images/AppStates.png)
+![Updating channel count](images/useEffect.png)
+![Chart rendering, part one](images/Chart1.png)
+![Chart rendering, part two](images/Chart2.png)
+![Bar color calculation](images/ItemChart.png)
+![Save and load controls](images/DataControls.png)
 
----
-
-#### Chart.tsx
-![Chart code part 1](images/Chart1.png)
-![Chart code part 2](images/Chart2.png)
-Chart component takes 2 argument as title and data and shows the data  with  other components
-
----
-
-#### ItemChart.tsx
-This component is the  `Bar` of the `BarChart`.
-![Alt text](images/ItemChart.png)
-`getRGB` function returns a RGB value for background color of the bar. Its running like a hash function because its returns the same color for same value therefore when you upload a saved state, you can see the same chart.
-
----
-
-##### DataControls.tsx
-DataControls component is using for the `save/load` process.
-![Data Control buttons for (save/load)](images/DataControls.png)
-
-
-## For more detail you can inspect the code , I added many comment lines
+</details>
